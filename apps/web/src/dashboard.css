@@ -712,3 +712,579 @@
     padding: 18px;
   }
 }
+/* ========================================
+   MODULE PAGES — SHARED STYLES
+======================================== */
+
+.module-content {
+  padding-top: 30px;
+}
+
+.module-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.module-heading h2 {
+  margin-top: 8px;
+  font-size: 25px;
+}
+
+.module-heading p {
+  margin-top: 7px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.inventory-stats,
+.warehouse-stats,
+.procurement-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 27px;
+}
+
+.inventory-stat-card,
+.warehouse-stat-card,
+.procurement-stat-card {
+  min-width: 0;
+  padding: 21px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-raised);
+}
+
+.inventory-stat-card > span,
+.warehouse-stat-card > span,
+.procurement-stat-card > span {
+  display: block;
+  margin-top: 16px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.inventory-stat-card > strong,
+.warehouse-stat-card > strong,
+.procurement-stat-card > strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 27px;
+}
+
+.inventory-stat-card > small,
+.warehouse-stat-card > small,
+.procurement-stat-card > small {
+  display: block;
+  margin-top: 7px;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.inventory-stat-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 13px;
+}
+
+.inventory-stat-icon.blue {
+  color: var(--accent);
+  background: rgba(66, 99, 235, 0.1);
+}
+
+.inventory-stat-icon.green {
+  color: #239b72;
+  background: rgba(35, 155, 114, 0.1);
+}
+
+.inventory-stat-icon.orange {
+  color: #d69b35;
+  background: rgba(214, 155, 53, 0.12);
+}
+
+.inventory-stat-icon.red {
+  color: #e05b65;
+  background: rgba(224, 91, 101, 0.1);
+}
+
+/* Product and purchase order tables */
+
+.product-table-panel,
+.warehouse-overview-panel {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-raised);
+}
+
+.product-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.product-toolbar h3 {
+  font-size: 15px;
+}
+
+.product-toolbar p {
+  margin-top: 6px;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.product-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.product-search {
+  display: flex;
+  width: 220px;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  color: var(--text-muted);
+  box-shadow: var(--shadow-inset);
+}
+
+.product-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  color: var(--text-primary);
+  background: transparent;
+  font-size: 11px;
+}
+
+.secondary-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 13px;
+  border: 0;
+  border-radius: 11px;
+  color: var(--text-secondary);
+  background: var(--bg-primary);
+  box-shadow: var(--shadow-raised-small);
+  font-size: 11px;
+  font-weight: 600;
+  transition: var(--transition-fast);
+}
+
+.secondary-button:hover {
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.product-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.product-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.product-table th {
+  padding: 14px 12px;
+  border-bottom: 1px solid rgba(163, 177, 198, 0.3);
+  color: var(--text-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  white-space: nowrap;
+}
+
+.product-table td {
+  padding: 15px 12px;
+  border-bottom: 1px solid rgba(163, 177, 198, 0.18);
+  color: var(--text-secondary);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.product-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.product-name {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--text-primary);
+}
+
+.product-name strong {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.product-image-placeholder {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--accent);
+  background: rgba(66, 99, 235, 0.08);
+}
+
+.product-sku {
+  font-weight: 600;
+}
+
+.product-price {
+  color: var(--text-primary) !important;
+  font-weight: 650;
+}
+
+.stock-status,
+.warehouse-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.stock-status.in-stock,
+.stock-status.received,
+.stock-status.approved,
+.warehouse-status.operational {
+  color: #238c69;
+  background: rgba(35, 155, 114, 0.1);
+}
+
+.stock-status.low-stock,
+.stock-status.pending,
+.warehouse-status.near-capacity {
+  color: #b27a20;
+  background: rgba(214, 155, 53, 0.13);
+}
+
+.stock-status.out-of-stock {
+  color: #d34d5b;
+  background: rgba(224, 91, 101, 0.1);
+}
+
+.stock-status.in-transit {
+  color: var(--accent);
+  background: rgba(66, 99, 235, 0.1);
+}
+
+.warehouse-status.inactive {
+  color: var(--text-secondary);
+  background: rgba(120, 134, 155, 0.12);
+}
+
+.table-action-button {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 0;
+  border-radius: 9px;
+  color: var(--text-secondary);
+  background: transparent;
+}
+
+.table-action-button:hover {
+  color: var(--accent);
+  background: rgba(66, 99, 235, 0.08);
+}
+
+.table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 19px;
+  border-top: 1px solid rgba(163, 177, 198, 0.2);
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.table-pagination {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.table-pagination button {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  background: transparent;
+  font-size: 10px;
+}
+
+.table-pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.table-pagination button.current-page {
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+
+.table-pagination button:not(:disabled):hover {
+  background: var(--accent-soft);
+}
+
+.supplier-name {
+  color: var(--text-primary) !important;
+  font-weight: 550;
+}
+
+/* Warehouse cards */
+
+.warehouse-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.warehouse-card {
+  min-width: 0;
+  padding: 21px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-raised-small);
+}
+
+.warehouse-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.warehouse-card-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 13px;
+  color: var(--accent);
+  background: rgba(66, 99, 235, 0.09);
+}
+
+.warehouse-id {
+  display: block;
+  margin-top: 18px;
+  color: var(--text-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+}
+
+.warehouse-card > h3 {
+  margin-top: 7px;
+  font-size: 14px;
+}
+
+.warehouse-location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.warehouse-card-divider {
+  height: 1px;
+  margin: 19px 0;
+  background: rgba(163, 177, 198, 0.2);
+}
+
+.warehouse-metrics {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.warehouse-metrics span,
+.warehouse-metrics strong {
+  display: block;
+}
+
+.warehouse-metrics span {
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.warehouse-metrics strong {
+  margin-top: 6px;
+  font-size: 16px;
+}
+
+.warehouse-capacity-track {
+  height: 7px;
+  overflow: hidden;
+  margin-top: 13px;
+  border-radius: 20px;
+  background: #d5dbe5;
+}
+
+.warehouse-capacity-fill {
+  height: 100%;
+  border-radius: 20px;
+  background: #3bb68b;
+}
+
+.warehouse-capacity-fill.capacity-warning {
+  background: #e5ae4b;
+}
+
+.warehouse-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 19px;
+}
+
+.warehouse-manager {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.manager-avatar {
+  display: grid;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.warehouse-manager span,
+.warehouse-manager strong {
+  display: block;
+}
+
+.warehouse-manager span {
+  color: var(--text-muted);
+  font-size: 9px;
+}
+
+.warehouse-manager strong {
+  overflow: hidden;
+  margin-top: 3px;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Procurement insight */
+
+.procurement-insight {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 19px;
+  margin-top: 23px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-raised-small);
+}
+
+.procurement-insight strong {
+  font-size: 12px;
+}
+
+.procurement-insight p {
+  margin-top: 6px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* Responsive module pages */
+
+@media (max-width: 1200px) {
+  .inventory-stats,
+  .warehouse-stats,
+  .procurement-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .product-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .product-toolbar-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .product-search {
+    flex: 1;
+  }
+
+  .warehouse-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .module-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .inventory-stats,
+  .warehouse-stats,
+  .procurement-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .product-table-panel,
+  .warehouse-overview-panel {
+    padding: 17px;
+  }
+
+  .table-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .table-pagination {
+    flex-wrap: wrap;
+  }
+}

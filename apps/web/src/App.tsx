@@ -1,7 +1,10 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import Sidebar from "./components/layout/Sidebar";
 import Header from "./components/layout/Header";
 import Dashboard from "./pages/dashboard/Dashboard";
+import Inventory from "./pages/inventory/Inventory";
+import Warehouses from "./pages/warehouses/Warehouses";
+import Procurement from "./pages/procurement/Procurement";
 
 const pageDetails: Record<string, { title: string; subtitle: string }> = {
   Overview: {
@@ -54,6 +57,30 @@ function App() {
   const [activeItem, setActiveItem] = useState("Overview");
   const currentPage = pageDetails[activeItem];
 
+  const renderPage = () => {
+    switch (activeItem) {
+      case "Inventory":
+        return <Inventory />;
+
+      case "Warehouses":
+        return <Warehouses />;
+
+      case "Procurement":
+        return <Procurement />;
+
+      case "Overview":
+        return <Dashboard />;
+
+      default:
+        return (
+          <section className="placeholder-page">
+            <h2>{currentPage.title}</h2>
+            <p>This module is planned for a future development phase.</p>
+          </section>
+        );
+    }
+  };
+
   return (
     <div className="app-layout">
       <Sidebar
@@ -67,14 +94,7 @@ function App() {
           subtitle={currentPage.subtitle}
         />
 
-        {activeItem === "Overview" ? (
-          <Dashboard />
-        ) : (
-          <section className="placeholder-page">
-            <h2>{currentPage.title}</h2>
-            <p>This module is planned for a future development phase.</p>
-          </section>
-        )}
+        {renderPage()}
       </main>
     </div>
   );
